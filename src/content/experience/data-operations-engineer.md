@@ -3,11 +3,11 @@ title: "Data Operations Engineer"
 company: "Laxmi Traders (Agri‑Commodity Trading Firm)"
 startDate: "July 2022"
 endDate: "August 2024"
-tags: ["Python", "SQL", "Power BI", "Data Analytics"]
+tags: ["Python", "SQL", "Power BI", "Docker", "Apache Airflow", "ETL Pipelines", "Data Engineering"]
 featured: true
 order: 2
 logo: "/images/companies/laxmi-traders.png"
-summary: "Built end-to-end analytics solutions for commodity trading, reducing manual reporting effort by 60% through automated dashboards and ETL pipelines."
+summary: "Engineered a centralized data synchronization layer and real‑time monitoring portal, slashing manual reporting effort by 60% and integrating ML‑driven demand forecasting pipelines."
 ---
 
 - Engineered a centralized real-time data synchronization layer using Python, PostgreSQL, and Streamlit, unifying procurement, inventory, and sales data across warehouses and cutting cross-location reporting latency by 60%.
