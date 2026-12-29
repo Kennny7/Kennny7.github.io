@@ -1,31 +1,29 @@
 ---
 title: "Project Engineer (AI/ML & Data Pipelines)"
-company: "Centre for Development of Advanced Computing"
+company: "C-DAC, Juhu, Mumbai"
 startDate: "March 2025"
 endDate: "Present"
-tags: ["Python", "PySpark", "LangChain", "PostgreSQL", "Docker", "MLflow"]
+tags: ["Python", "LangGraph", "RAG", "Milvus", "Neo4j", "PySpark", "FastAPI", "Docker", "MLflow", "ELK Stack"]
 featured: true
 order: 1
 logo: "/images/companies/cdac.png"
-summary: "Architected production-grade LLM applications and scalable data pipelines for national-scale government projects, serving 100+ stakeholders."
+summary: "Architected LLM-powered conversational assistants, multi-agent RAG workflows, and scalable PySpark ETL pipelines across national-scale initiatives (MKC, NFHS, LRIT) serving 100+ maritime stakeholders."
 ---
 
-- Architected and deployed an LLM-powered conversational assistant for the Maritime Knowledge Cluster (Govt. of India) using LangChain, Hugging Face models, and vector databases (Chroma/FAISS); implemented RAG with semantic search and prompt engineering, serving 100+ maritime stakeholders with accurate, regulation-grounded responses.
+- Architected and deployed an LLM-powered conversational assistant/copilot for the Maritime Knowledge Cluster (MKC) using LangChain, LangGraph, LlamaIndex, Hugging Face, and OpenAI/Azure OpenAI/Gemini/Claude/Llama models; implemented RAG with semantic search and prompt engineering, served via REST APIs, and integrated with enterprise applications for 100+ maritime stakeholders.
 
-- Engineered PySpark ETL pipelines for the National Family Health Survey (NFHS), processing nationwide health survey data for the Ministry of Health; reduced data processing latency by 40% through query optimization, strategic indexing, and PostgreSQL connection pooling (pgBouncer).
+- Built agentic AI and multi-agent workflows using LangGraph, CrewAI, AutoGen, and Google ADK for task decomposition, tool/function calling, memory, human-in-the-loop review, and intelligent automation; reduced manual research and triage time by approximately 30%.
 
-- Built a Python-based error classification model for real-time vessel tracking (LRIT), implementing sanity-check modules that classified data anomalies and reduced false-positive ingestion alerts by 25%; deployed the ELK Stack (Elasticsearch, Logstash, Kibana) for centralized logging, monitoring, and operational dashboards.
+- Engineered RAG pipelines with embeddings and vector databases (Chroma/FAISS/Milvus/Pinecone), document ingestion, chunking, hybrid search, and reranking; improved answer relevance and accuracy by 25% while reducing hallucinations.
 
-- Optimized PostgreSQL production servers for the Cotton Procurement System (COTBIZ) - query tuning, dblink cross-database queries, and pgBouncer configuration - achieving 30% higher transaction throughput; automated backup and alerting with cron and pg_cron for system reliability.
+- Fine-tuned and evaluated LLMs using LoRA/QLoRA, prompt optimization, and model evaluation metrics; managed experiment tracking, model registry, and lifecycle with MLflow.
 
-- Containerized analytics micro-services and ML pipelines with Docker and Docker Compose; managed the complete model lifecycle with MLflow (tracking, registry, model versioning) for TensorFlow/Keras-based models, ensuring reproducibility and streamlined deployment.
+- Deployed AI/ML solutions on AWS/Azure/GCP using AWS Bedrock, Azure AI Foundry, Vertex AI, and Databricks; containerized services with Docker/Docker Compose and implemented Git-based CI/CD pipelines.
 
-- Designed document ingestion and chunking workflows for RAG pipelines, implemented API integrations, and deployed services on Linux servers, applying prompt engineering and hyperparameter tuning to improve answer relevance and reduce latency.
+- Engineered PySpark ETL pipelines for the National Family Health Survey (NFHS), processing structured and unstructured survey data; reduced data processing latency by 40% through query optimization, indexing, and PostgreSQL connection pooling (pgBouncer).
 
-- Administered PostgreSQL databases with connection pooling, query optimization, and automated ETL pipelines for end-to-end supply chain visibility across multiple government projects including Bharat Trace and COTBIZ.
+- Built a Python-based error classification model for real-time vessel tracking (LRIT), deployed as a microservice, cutting false-positive ingestion alerts by 25%; deployed the ELK Stack for centralized logging and dashboards.
 
-- Implemented real-time vessel tracking data pipelines integrating AIS data sources with secure communication layers; built Kibana dashboards atop Elasticsearch for operational visibility of maritime traffic patterns.
+- Monitored model performance and accuracy using MLflow and ELK, enabling continuous improvement of AI/ML solutions; ensured compliance with security, privacy, and governance standards through access controls, audit logging, and data masking.
 
-- Designed interactive reporting dashboards using Streamlit and Power BI that communicated key health indicators to policymakers, transforming complex NFHS survey data into actionable insights.
-
-- Containerized data services using Docker Compose and managed Linux-based deployments, ensuring consistent environments across development, staging, and production for all ML and analytics workloads.
+- Collaborated with business stakeholders, data engineers, and software development teams to identify AI use cases, translate requirements, and deliver end-to-end AI/ML solutions.
