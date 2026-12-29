@@ -5,72 +5,113 @@ import type { CollectionEntry } from 'astro:content';
 export interface Props {
   project: CollectionEntry<'projects'>;
   showStats?: boolean;
+  eagerImage?: boolean;
 }
 
-const { project, showStats = true } = Astro.props;
-const { title, description, image, github, demo, tags, fetchGithubData } = project.data;
+const { project, showStats = true, eagerImage = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  github,
+  demo,
+  tags,
+  fetchGithubData,
+  stars: fallbackStars,
+  forks: fallbackForks,
+  language: fallbackLanguage,
+  updatedAt: fallbackUpdatedAt,
+} = project.data;
 
 let githubData: GitHubRepoData | null = null;
 if (showStats && fetchGithubData) {
   githubData = await fetchGitHubRepo(github);
 }
+
+const stars = githubData?.stars ?? fallbackStars;
+const forks = githubData?.forks ?? fallbackForks;
+const language = githubData?.language ?? fallbackLanguage;
+const updatedAt = githubData?.updatedAt ?? fallbackUpdatedAt;
+
+const formattedDate = updatedAt
+  ? new Date(updatedAt).toLocaleDateString('en-US', {
+      month: 'short',
+      year: 'numeric',
+    })
+  : null;
 ---
 
-<div class="glass-card group overflow-hidden h-full flex flex-col transition-all duration-300 hover:scale-[1.02] hover:border-primary/30">
+<article class="glass-card group overflow-hidden h-full flex flex-col transition-all duration-300 hover:scale-[1.02] hover:border-primary/30">
   {image ? (
-    <div class="relative h-48 overflow-hidden">
+    <div class="relative aspect-video overflow-hidden bg-background/60">
       <img
         src={image}
         alt={title}
-        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        width="1280"
+        height="720"
+        loading={eagerImage ? 'eager' : 'lazy'}
+        decoding={eagerImage ? 'sync' : 'async'}
+        fetchpriority={eagerImage ? 'high' : undefined}
+        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"></div>
     </div>
   ) : (
-    <div class="h-48 flex items-center justify-center text-xs text-red-500">
-      No image found
+    <div class="aspect-video flex items-center justify-center text-xs text-muted-foreground font-mono bg-background/60">
+      No preview image
     </div>
   )}
-  
+
   <div class="p-6 flex-1 flex flex-col">
-    <h3 class="text-xl font-mono font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
-      {title}
+    <h3 class="text-lg font-mono font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+      <a href={github} target="_blank" rel="noopener noreferrer" class="text-inherit hover:text-primary">
+        {title}
+      </a>
     </h3>
-    
+
     <p class="text-muted-foreground text-sm mb-4 line-clamp-3">
       {description}
     </p>
-    
-    {githubData && (
-      <div class="flex items-center gap-4 text-xs text-muted-foreground mb-4">
-        <span class="flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+
+    {showStats && (
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground font-mono mb-4">
+        <span class="flex items-center gap-1" title="GitHub Stars">
+          <svg class="w-3.5 h-3.5 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
-          {githubData.stars}
+          {stars}
         </span>
-        <span class="flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10 7v10M14 7v10M4 7h16M4 7v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/>
+        <span class="flex items-center gap-1" title="GitHub Forks">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="18" r="3" />
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
+            <path d="M12 12v3" />
           </svg>
-          {githubData.forks}
+          {forks}
         </span>
-        {githubData.language && (
-          <span class="flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-primary"></span>
-            {githubData.language}
+        {language && (
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            {language}
+          </span>
+        )}
+        {formattedDate && (
+          <span class="ml-auto text-[11px] text-muted-foreground/80" title={`Last updated: ${updatedAt}`}>
+            {formattedDate}
           </span>
         )}
       </div>
     )}
-    
-    <div class="flex flex-wrap gap-2 mb-4">
+
+    <div class="flex flex-wrap gap-1.5 mb-4">
       {tags.map(tag => (
         <span class="project-tag">{tag}</span>
       ))}
     </div>
-    
-    <div class="mt-auto flex items-center gap-4 pt-2 border-t border-border/30">
+
+    <div class="mt-auto flex items-center gap-4 pt-3 border-t border-border/30">
       <a
         href={github}
         target="_blank"
@@ -78,8 +119,8 @@ if (showStats && fetchGithubData) {
         class="text-sm font-mono text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
       >
         <span>[</span>GitHub<span>]</span>
-        <svg class="w-3 h-3 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M7 17L17 7M17 7H7M17 7V17"/>
+        <svg class="w-3 h-3 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H7M17 7V17" />
         </svg>
       </a>
       {demo && (
@@ -94,4 +135,4 @@ if (showStats && fetchGithubData) {
       )}
     </div>
   </div>
-</div>
+</article>
