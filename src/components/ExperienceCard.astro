@@ -74,8 +74,10 @@ const {
 
     <!-- Toggle button -->
     <button
+      type="button"
+      aria-expanded="false"
       class="mt-2 text-sm font-mono text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
-      onclick="const detail = this.parentElement.querySelector('.exp-detail'); const isHidden = detail.classList.toggle('hidden'); this.querySelector('span').textContent = isHidden ? 'Show less' : 'Read more'; this.querySelector('svg').classList.toggle('rotate-180', !isHidden);"
+      onclick="const detail = this.parentElement.querySelector('.exp-detail'); const isNowHidden = detail.classList.toggle('hidden'); this.setAttribute('aria-expanded', String(!isNowHidden)); this.querySelector('span').textContent = isNowHidden ? 'Read more' : 'Show less'; this.querySelector('svg').classList.toggle('rotate-180', !isNowHidden);"
     >
       <span>Read more</span>
       <svg class="w-3 h-3 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
