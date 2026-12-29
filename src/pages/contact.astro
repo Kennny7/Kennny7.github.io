@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import { CONTACT, PROFILE, RESUME_URL } from '@utils/constants';
+---
+
+<BaseLayout title={`Contact | ${PROFILE.name}`} description={`Get in touch with ${PROFILE.name} — ${PROFILE.role} based in ${CONTACT.location}.`}>
+  <Header />
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex-1 w-full">
+
+    <header class="mb-12 text-center">
+      <h1 class="text-4xl md:text-5xl font-mono font-bold mb-4">
+        <span class="text-primary">[</span>Contact<span class="text-primary">]</span>
+      </h1>
+      <p class="text-muted-foreground max-w-2xl mx-auto">
+        Open to AI / ML Engineer, Generative AI, Agentic Systems, and Data Engineering opportunities or technical collaborations.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+      <a href={`mailto:${CONTACT.email}`} class="glass-card p-6 hover:border-primary/40 transition-all group block">
+        <p class="font-mono text-xs text-primary mb-2">[Email]</p>
+        <p class="font-mono text-foreground group-hover:text-primary transition-colors break-all">{CONTACT.email}</p>
+      </a>
+
+      <a href={`tel:${CONTACT.phone.replace(/\s+/g, '')}`} class="glass-card p-6 hover:border-primary/40 transition-all group block">
+        <p class="font-mono text-xs text-primary mb-2">[Phone]</p>
+        <p class="font-mono text-foreground group-hover:text-primary transition-colors">{CONTACT.phone}</p>
+      </a>
+
+      <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class="glass-card p-6 hover:border-primary/40 transition-all group block">
+        <p class="font-mono text-xs text-primary mb-2">[LinkedIn]</p>
+        <p class="font-mono text-foreground group-hover:text-primary transition-colors">linkedin.com/in/khushalpareta</p>
+      </a>
+
+      <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class="glass-card p-6 hover:border-primary/40 transition-all group block">
+        <p class="font-mono text-xs text-primary mb-2">[GitHub]</p>
+        <p class="font-mono text-foreground group-hover:text-primary transition-colors">github.com/Kennny7</p>
+      </a>
+    </div>
+
+    <div class="glass-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs text-primary mb-1">[Location]</p>
+        <p class="text-foreground font-mono">{CONTACT.location}</p>
+      </div>
+      <a
+        href={RESUME_URL}
+        download
+        class="px-6 py-3 rounded-xl border border-primary/40 bg-primary/10 font-mono text-sm text-primary hover:bg-primary/20 transition-all inline-flex items-center gap-2"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Download Resume
+      </a>
+    </div>
+
+  </main>
+  <Footer />
+</BaseLayout>
