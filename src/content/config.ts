@@ -12,6 +12,11 @@ const projectsCollection = defineCollection({
     featured: z.boolean().default(true),
     fetchGithubData: z.boolean().default(false),
     order: z.number().default(0),
+    stars: z.number().default(0),
+    forks: z.number().default(0),
+    language: z.string().optional(),
+    updatedAt: z.string().optional(),
+    createdAt: z.string().optional(),
   }),
 });
 
